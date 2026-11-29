@@ -1,0 +1,7 @@
+# 실행할 때 생기는 파일, 비밀 값
+*.db
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc

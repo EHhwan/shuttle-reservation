@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}학교 셔틀버스 예약{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('index') }}">🚌 셔틀버스 예약 시스템</a>
+        <nav>
+            <a href="{{ url_for('timetable') }}">시간표 조회</a>
+            <a href="{{ url_for('my_reservations_lookup') }}">내 예약 조회</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>경동대학교 메트로폴캠퍼스(양주) 무료 셔틀버스 예약 · 버스 정원 45인승 기준</p>
+    </footer>
+</body>
+</html>

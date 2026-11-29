@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>내 예약 조회</h1>
+<p class="muted">본인 확인을 위해 학번과 전화번호 뒷자리 4자리를 입력해 주세요.</p>
+<form method="post" class="form">
+    <label>학번
+        <input type="text" name="student_number" required maxlength="7" pattern="\d{7}"
+               inputmode="numeric" placeholder="숫자 7자리 (예: 1234567)">
+    </label>
+    <label>전화번호 뒷자리 4자리
+        <input type="text" name="phone_last4" required maxlength="4" pattern="\d{4}"
+               inputmode="numeric" placeholder="예: 5678">
+    </label>
+    <button type="submit" class="btn btn-primary">조회</button>
+</form>
+{% endblock %}

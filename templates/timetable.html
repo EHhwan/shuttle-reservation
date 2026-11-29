@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>셔틀 시간표 조회</h1>
+
+<div class="date-nav">
+    <a class="btn btn-small" href="{{ url_for('timetable', date=prev_date) }}">&larr; 전날</a>
+    <form method="get" class="date-form">
+        <input type="date" name="date" value="{{ selected_date.isoformat() }}" onchange="this.form.submit()">
+    </form>
+    <a class="btn btn-small" href="{{ url_for('timetable', date=next_date) }}">다음날 &rarr;</a>
+</div>
+<p class="muted">{{ selected_date.isoformat() }} ({{ weekday_name }}요일) 기준 운행 회차</p>
+
+{% if holiday_name %}
+<div class="flash flash-error">
+    오늘은 <strong>{{ holiday_name }}</strong>({{ selected_date.isoformat() }})으로 셔틀버스가 운행하지 않습니다.
+</div>
+{% endif %}
+
+<h2>등교 (역 → 학교)</h2>
+{% if to_school %}
+<table class="timetable-table">
+    <thead>
+        <tr>
+            <th>노선</th>
+            <th>출발</th>
+            <th>경유</th>
+            <th>배차</th>
+            <th>정원</th>
+            <th>예약</th>
+            <th>잔여</th>
+            <th>대기</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in to_school %}
+        <tr class="{{ 'row-full' if item.remaining <= 0 else '' }}">
+            <td>{{ item.schedule.route_name }}</td>
+            <td>{{ item.schedule.departure_time }}
+                {% if item.schedule.origin != '학교' %}({{ item.schedule.origin }}){% endif %}
+            </td>
+            <td>{{ item.schedule.via or '-' }}{% if item.schedule.via_time %} ({{ item.schedule.via_time }}){% endif %}</td>
+            <td>{{ item.schedule.capacity_per_bus and (item.trip.capacity // item.schedule.capacity_per_bus) }}대</td>
+            <td>{{ item.trip.capacity }}</td>
+            <td>{{ item.reserved }}</td>
+            <td class="{{ 'text-danger' if item.remaining <= 0 else 'text-success' }}">
+                {{ item.remaining if item.remaining > 0 else '마감' }}
+            </td>
+            <td>{{ item.waitlist_count if item.waitlist_count > 0 else '-' }}</td>
+            <td>
+                {% if item.remaining > 0 %}
+                <a class="btn btn-primary btn-small" href="{{ url_for('reserve', trip_id=item.trip.id) }}">예약</a>
+                {% else %}
+                <a class="btn btn-outline btn-small" href="{{ url_for('reserve', trip_id=item.trip.id) }}">대기신청</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">이 날짜에는 등교 셔틀 운행이 없습니다.</p>
+{% endif %}
+
+<h2>하교 (학교 → 역)</h2>
+{% if from_school %}
+<table class="timetable-table">
+    <thead>
+        <tr>
+            <th>노선</th>
+            <th>출발</th>
+            <th>경유</th>
+            <th>배차</th>
+            <th>정원</th>
+            <th>예약</th>
+            <th>잔여</th>
+            <th>대기</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in from_school %}
+        <tr class="{{ 'row-full' if item.remaining <= 0 else '' }}">
+            <td>{{ item.schedule.route_name }}</td>
+            <td>{{ item.schedule.departure_time }}</td>
+            <td>{{ item.schedule.via or '-' }}</td>
+            <td>{{ item.trip.capacity // item.schedule.capacity_per_bus }}대</td>
+            <td>{{ item.trip.capacity }}</td>
+            <td>{{ item.reserved }}</td>
+            <td class="{{ 'text-danger' if item.remaining <= 0 else 'text-success' }}">
+                {{ item.remaining if item.remaining > 0 else '마감' }}
+            </td>
+            <td>{{ item.waitlist_count if item.waitlist_count > 0 else '-' }}</td>
+            <td>
+                {% if item.remaining > 0 %}
+                <a class="btn btn-primary btn-small" href="{{ url_for('reserve', trip_id=item.trip.id) }}">예약</a>
+                {% else %}
+                <a class="btn btn-outline btn-small" href="{{ url_for('reserve', trip_id=item.trip.id) }}">대기신청</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">이 날짜에는 하교 셔틀 운행이 없습니다.</p>
+{% endif %}
+{% endblock %}

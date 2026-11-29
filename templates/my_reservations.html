@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>내 예약 목록</h1>
+<p class="muted">학번: {{ student_number }}</p>
+
+{% if student %}
+    <p>누적 노쇼 횟수: <strong>{{ student.no_show_count }}</strong>회</p>
+    {% if student.suspended_until %}
+        <p class="text-danger">{{ student.suspended_until }}까지 예약이 제한됩니다 (노쇼 누적).</p>
+    {% endif %}
+{% endif %}
+
+{% if reservations %}
+<table class="timetable-table">
+    <thead>
+        <tr>
+            <th>노선</th>
+            <th>날짜</th>
+            <th>출발시각</th>
+            <th>상태</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reservations %}
+        <tr>
+            <td>{{ r.route_name }}</td>
+            <td>{{ r.trip_date }}</td>
+            <td>{{ r.departure_time }}</td>
+            <td>
+                {% if r.status == 'RESERVED' %}
+                    <span class="badge badge-reserved">예약됨</span>
+                    {% if r.checked_in_at %}<span class="badge badge-checkedin">탑승완료</span>{% endif %}
+                {% elif r.status == 'WAITLIST' %}
+                    <span class="badge badge-waitlist">대기중 ({{ r.waitlist_position }}번째)</span>
+                {% elif r.status == 'CANCELLED' %}
+                    <span class="badge badge-cancelled">취소됨</span>
+                {% elif r.status == 'NO_SHOW' %}
+                    <span class="badge badge-noshow">노쇼</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if r.status == 'RESERVED' %}
+                    {% if not r.checked_in_at %}
+                    <form method="post" action="{{ url_for('checkin', reservation_id=r.id) }}" class="inline-form">
+                        <input type="hidden" name="student_number" value="{{ student_number }}">
+                        <button type="submit" class="btn btn-small btn-outline">탑승 체크인</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('cancel', reservation_id=r.id) }}" class="inline-form">
+                        <input type="hidden" name="student_number" value="{{ student_number }}">
+                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('예약을 취소하시겠습니까?')">취소</button>
+                    </form>
+                {% elif r.status == 'WAITLIST' %}
+                    <form method="post" action="{{ url_for('cancel', reservation_id=r.id) }}" class="inline-form">
+                        <input type="hidden" name="student_number" value="{{ student_number }}">
+                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('대기 신청을 취소하시겠습니까?')">대기 취소</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">예약 내역이 없습니다.</p>
+{% endif %}
+{% endblock %}

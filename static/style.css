@@ -1,0 +1,169 @@
+:root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.topbar nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.topbar nav a:hover { color: var(--primary); }
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 16px;
+}
+
+.hero h1 { margin-bottom: 8px; }
+.hero p { color: var(--muted); margin-bottom: 24px; }
+
+.hero-actions { display: flex; gap: 12px; justify-content: center; }
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.info-card h3 { margin-top: 0; color: var(--primary-dark); font-size: 1rem; }
+.info-card p { margin-bottom: 0; color: var(--muted); font-size: 0.92rem; }
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+.btn-small { padding: 6px 12px; font-size: 0.85rem; }
+
+.date-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.date-form input[type="date"] { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; }
+
+.muted { color: var(--muted); }
+.text-danger { color: var(--danger); font-weight: 600; }
+.text-success { color: var(--success); font-weight: 600; }
+
+.timetable-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 32px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.timetable-table th, .timetable-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.92rem;
+}
+
+.timetable-table th { background: #f1f5f9; }
+.timetable-table tr.row-full { background: #fef2f2; }
+
+.trip-summary {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+.trip-summary p { margin: 4px 0; }
+
+.form { display: flex; flex-direction: column; gap: 14px; max-width: 360px; margin-bottom: 20px; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 0.92rem; }
+.form input {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.inline-form { display: inline-block; margin-right: 6px; }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-right: 4px;
+}
+.badge-reserved { background: #dbeafe; color: #1d4ed8; }
+.badge-checkedin { background: #dcfce7; color: #15803d; }
+.badge-waitlist { background: #fef3c7; color: #92400e; }
+.badge-cancelled { background: #f1f5f9; color: #64748b; }
+.badge-noshow { background: #fee2e2; color: #b91c1c; }
+
+.flash-list { margin-bottom: 16px; }
+.flash { padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; font-size: 0.92rem; }
+.flash-success { background: #dcfce7; color: #15803d; }
+.flash-error { background: #fee2e2; color: #b91c1c; }
+
+.footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}

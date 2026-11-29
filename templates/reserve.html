@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>예약 신청</h1>
+
+<div class="trip-summary">
+    <p><strong>노선</strong> {{ trip.route_name }}</p>
+    <p><strong>출발</strong> {{ trip.trip_date }} {{ trip.departure_time }}
+        {% if trip.via %} / 경유: {{ trip.via }}{% if trip.via_time %} ({{ trip.via_time }}){% endif %}{% endif %}
+    </p>
+    <p><strong>잔여 좌석</strong> {{ remaining if remaining > 0 else 0 }} / {{ trip.capacity }}</p>
+    {% if remaining <= 0 %}
+    <p class="text-danger">정원이 마감된 회차입니다. 신청하시면 <strong>대기자</strong>로 등록되며,
+        취소가 발생하면 대기 순서대로 자동으로 예약이 확정됩니다.</p>
+    {% endif %}
+</div>
+
+<form method="post" class="form">
+    <label>학번
+        <input type="text" name="student_number" required maxlength="7" pattern="\d{7}"
+               inputmode="numeric" placeholder="숫자 7자리 (예: 1234567)">
+    </label>
+    <label>이름
+        <input type="text" name="name" required placeholder="홍길동">
+    </label>
+    <label>전화번호
+        <input type="text" name="phone" required maxlength="11" pattern="\d{11}"
+               inputmode="numeric" placeholder="'-' 없이 숫자 11자리 (예: 01012345678)">
+    </label>
+    <button type="submit" class="btn btn-primary">{{ '대기 신청하기' if remaining <= 0 else '예약하기' }}</button>
+</form>
+
+<a class="btn btn-outline btn-small" href="{{ url_for('timetable', date=trip.trip_date) }}">← 시간표로 돌아가기</a>
+{% endblock %}
